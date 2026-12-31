@@ -3,64 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mersad S. — Android & IT</title>
-  <meta name="description" content="Personal developer website of Mersad S., focused on Android development and IT infrastructure.">
+  <title>Mersad S. — Android Developer</title>
+  <meta name="description" content="Mersad S. builds powerful, fast, and easy-to-use Android applications: advanced SMS/MMS management with spam blocking, and high-speed file transfer between Android devices and PCs.">
   <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#121a33; --text:#eef2ff; --muted:#aab6d3; --accent:#7dd3fc; --accent2:#a78bfa; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:radial-gradient(900px 500px at 15% -10%, #1e2a5a 0, transparent 60%), radial-gradient(800px 500px at 110% 10%, #2a1e5a 0, transparent 55%), var(--bg); color:var(--text); line-height:1.65; }
-    main { max-width:920px; margin:0 auto; padding:72px 24px 56px; }
-    .badge { display:inline-block; padding:6px 14px; border:1px solid #2b3a6b; border-radius:999px; color:var(--accent); font-size:14px; letter-spacing:.04em; }
-    h1 { font-size:clamp(42px,7vw,72px); line-height:1.05; margin:22px 0 14px; }
-    h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .lead { font-size:20px; color:var(--muted); max-width:680px; margin:0 0 34px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin:34px 0; }
-    .card { background:rgba(18,26,51,.82); border:1px solid #22305c; border-radius:18px; padding:22px; }
-    .card h2 { font-size:18px; margin:0 0 8px; }
-    .card p { color:var(--muted); margin:0; font-size:15.5px; }
-    .tags { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 34px; }
-    .tag { padding:7px 14px; border-radius:999px; background:#16224a; border:1px solid #27376e; font-size:14px; }
-    a.btn { display:inline-block; padding:13px 24px; border-radius:12px; background:linear-gradient(90deg,#0284c7,#7c3aed); color:white; text-decoration:none; font-weight:600; margin-right:12px; }
-    a.ghost { display:inline-block; padding:13px 24px; border-radius:12px; border:1px solid #2b3a6b; color:var(--text); text-decoration:none; font-weight:600; }
-    footer { margin-top:56px; padding-top:22px; border-top:1px solid #1c2850; color:var(--muted); font-size:14.5px; }
-    code { color:var(--accent); }
+    :root{
+      color-scheme:dark;
+      --bg:#070b16; --panel:#0e1628; --panel2:#111c34; --line:#1e2c4f;
+      --text:#eef2ff; --muted:#a7b4d4; --accent:#38bdf8; --accent2:#a78bfa; --accent3:#34d399;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);line-height:1.65;
+      background:
+        radial-gradient(1000px 520px at 12% -10%,rgba(56,189,248,.20),transparent 60%),
+        radial-gradient(900px 520px at 108% 4%,rgba(167,139,250,.18),transparent 55%),
+        radial-gradient(760px 480px at 50% 115%,rgba(52,211,153,.10),transparent 60%),
+        var(--bg);}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+    header{padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .logo{font-weight:800;letter-spacing:.02em;font-size:19px}
+    .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    nav{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+    nav a{text-decoration:none} nav a:hover{color:var(--text)}
+    .hero{padding:64px 0 30px}
+    .badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:13.5px;letter-spacing:.05em;text-transform:uppercase}
+    h1{font-size:clamp(44px,7.5vw,78px);line-height:1.04;margin:24px 0 18px;letter-spacing:-.02em}
+    h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:20px;color:var(--muted);max-width:740px;margin:0 0 36px}
+    .btn{display:inline-block;padding:14px 26px;border-radius:12px;background:linear-gradient(90deg,#0284c7,#7c3aed);color:#fff;text-decoration:none;font-weight:650;margin:0 12px 12px 0}
+    .ghost{display:inline-block;padding:14px 26px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:650}
+    section{padding:44px 0 8px}
+    h2.sec{font-size:32px;margin:0 0 8px;letter-spacing:-.01em}
+    .sub{color:var(--muted);max-width:720px;margin:0 0 28px}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+    .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:28px}
+    .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
+    .icon.blue{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35)}
+    .icon.green{background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.35)}
+    .card h3{font-size:22px;margin:0 0 10px}
+    .card p{color:var(--muted);margin:0 0 16px;font-size:15.5px}
+    .card ul{margin:0;padding-left:19px;color:var(--muted);font-size:15px}
+    .card li{margin:6px 0}
+    .card li::marker{color:var(--accent)}
+    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .tag{padding:7px 14px;border-radius:999px;background:#101c38;border:1px solid var(--line);font-size:14px;color:#cdd8f5}
+    .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .about .card p{margin:0}
+    footer{margin-top:64px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    code{color:var(--accent)}
+    @media(max-width:640px){nav{display:none}.hero{padding-top:40px}}
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">Android development · IT infrastructure</span>
-    <h1>Hi, I'm <span class="grad">Mersad S.</span></h1>
-    <p class="lead">I'm a technology enthusiast based in Tehran, building Android apps and working across computer systems and networks. This is my personal corner of the web for projects, experiments, and notes.</p>
+  <div class="wrap">
+    <header>
+      <div class="logo">Mersad<span> S.</span></div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <div class="grid">
-      <section class="card">
-        <h2>Android development</h2>
-        <p>I build and experiment with Android applications in Android Studio, exploring modern tooling, AI-assisted development workflows, and clean app architecture.</p>
-      </section>
-      <section class="card">
-        <h2>Systems & networks</h2>
-        <p>With a background in Microsoft infrastructure — MCITP, MCTS, and MST certified — I enjoy understanding how systems work end to end, from the network layer to the app.</p>
-      </section>
-      <section class="card">
-        <h2>Always learning</h2>
-        <p>Computers have been my passion for as long as I can remember. I follow new tools and models closely and put them to work in real projects.</p>
-      </section>
+    <div class="hero">
+      <span class="badge">Android development · IT infrastructure</span>
+      <h1>Powerful Android apps,<br><span class="grad">built to feel effortless.</span></h1>
+      <p class="lead">I'm Mersad S., a developer and technology enthusiast based in Tehran. I build Android applications that combine serious capability under the hood with a fast, clean, and genuinely easy experience on the surface.</p>
+      <a class="btn" href="#projects">Explore my projects</a>
+      <a class="ghost" href="https://github.com/Mersad-S">GitHub profile</a>
     </div>
 
-    <div class="tags">
-      <span class="tag">Android Studio</span>
-      <span class="tag">Android apps</span>
-      <span class="tag">Windows infrastructure</span>
-      <span class="tag">Networking</span>
-      <span class="tag">AI tooling</span>
-    </div>
+    <section id="projects">
+      <h2 class="sec">Projects</h2>
+      <p class="sub">Two Android applications designed around a simple idea: maximum power for the user, minimum friction in using it.</p>
+      <div class="projects">
+        <article class="card">
+          <div class="icon blue">🛡️</div>
+          <h3>SMS &amp; MMS Manager with Spam Blocking</h3>
+          <p>A powerful messaging manager that takes full control of your inbox — organizing SMS and MMS conversations while aggressively filtering out spam before it ever reaches you.</p>
+          <ul>
+            <li>Advanced spam detection and blocking</li>
+            <li>Complete SMS &amp; MMS management in one place</li>
+            <li>Built for speed, control, and peace of mind</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon green">⚡</div>
+          <h3>Fast File Transfer — Android &amp; PC</h3>
+          <p>A high-performance file transfer and connection app for moving files between two Android devices, or between a PC and an Android device — designed to be fast, powerful, and remarkably simple to use.</p>
+          <ul>
+            <li>Android ↔ Android and PC ↔ Android transfers</li>
+            <li>High-speed, reliable file delivery</li>
+            <li>An interface anyone can use without a manual</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-    <a class="btn" href="mailto:mersad@saqazadeh.is-a.dev">mersad@saqazadeh.is-a.dev</a>
-    <a class="ghost" href="https://github.com/Mersad-S">GitHub profile</a>
+    <section id="about">
+      <h2 class="sec">About</h2>
+      <p class="sub">A background that spans both software and the systems it runs on.</p>
+      <div class="about">
+        <div class="card">
+          <h3>Android development</h3>
+          <p>I design and build Android applications in Android Studio, with a focus on performance, reliability, and user experience — and I actively explore modern AI-assisted development workflows.</p>
+        </div>
+        <div class="card">
+          <h3>Systems &amp; networks</h3>
+          <p>Certified across Microsoft infrastructure (MCITP, MCTS, MST), I understand the full stack from networks and servers to the app in your hand — and that depth shows in how my software is engineered.</p>
+        </div>
+        <div class="card">
+          <h3>Always learning</h3>
+          <p>Computers have been my passion for as long as I can remember. I follow new tools and technologies closely, then put them to work in real, useful products.</p>
+        </div>
+      </div>
+      <div class="tags" style="margin-top:24px">
+        <span class="tag">Android Studio</span>
+        <span class="tag">Android apps</span>
+        <span class="tag">Windows infrastructure</span>
+        <span class="tag">Networking</span>
+        <span class="tag">AI tooling</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="sec">Contact</h2>
+      <p class="sub">Questions, ideas, or collaboration — my inbox is open.</p>
+      <a class="btn" href="mailto:mersad@saqazadeh.is-a.dev">mersad@saqazadeh.is-a.dev</a>
+      <a class="ghost" href="https://github.com/Mersad-S">github.com/Mersad-S</a>
+    </section>
 
     <footer>
-      <p>Personal, non-commercial website. Reach me at <code>mersad@saqazadeh.is-a.dev</code> or through GitHub.</p>
+      <span>© Mersad S. — personal, non-commercial website.</span>
+      <span><code>saqazadeh.is-a.dev</code></span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
